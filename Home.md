@@ -2,7 +2,7 @@
   <img src="https://github.com/user-attachments/assets/ab3fb97e-8de5-4b7d-99ca-1e3f746df75c" alt="아맞다 이미지">
 </p>
 
-## 아맞다 소개
+### 아맞다 소개
 
 조직 내에서 열리는 이벤트, 놓치면 아쉽잖아요?  
 그래서 저희는 아맞다❗️를 만들었어요!
