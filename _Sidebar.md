@@ -7,5 +7,4 @@
 
 💾 백엔드
 - [☝️일원칙](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%98%9D%EF%B8%8F%EC%9D%BC%EC%9B%90%EC%B9%99)
-
 - [📑 백엔드 기술 스택](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%EC%84%9C%EB%B2%84-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
