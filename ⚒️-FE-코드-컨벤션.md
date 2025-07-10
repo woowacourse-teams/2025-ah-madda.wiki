@@ -52,7 +52,7 @@
       
       return (
       <>
-       <ChildrenForm onSubmitClick={handleSubmitClick}/>
+        <ChildrenForm onSubmitClick={handleSubmitClick}/>
       </>
       )
     }
@@ -74,7 +74,7 @@
     const InfoText = () => {
     	
       return (
-      	<>
+        <>
           <h1>Welcome!</h1>
           <p>This our new page, we're glad you're are here!</p>
         </>
@@ -123,9 +123,9 @@
     ```jsx
     export const Button = () => {
     
-    	return (
-    		<StyledButton>{...}</StyledButton>
-    		)
+      return (
+        <StyledButton>{...}</StyledButton>
+        )
     }
     
     const StyledButton = styled.button``;
