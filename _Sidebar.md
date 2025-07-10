@@ -9,4 +9,4 @@
 
 ## 💾 백엔드
 - [☝️일원칙](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%98%9D%EF%B8%8F%EC%9D%BC%EC%9B%90%EC%B9%99)
-- [📑 기술 스택](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%93%91-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+- [⚙️ 기술 스택](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%9A%99%EF%B8%8F-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
