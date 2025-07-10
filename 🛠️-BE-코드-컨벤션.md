@@ -280,7 +280,7 @@ if (name == null || name.isBlank()) {
 }
 ```
 
-## 6. DTO 컨벤션
+## 6. DTO
 
 ### 6.1 DTO는 record로 생성한다.
 ```java
