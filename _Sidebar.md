@@ -6,6 +6,7 @@
 ## 🎨 프론트엔드
 - [☝️ FE 일원칙](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%98%9D%F0%9F%8F%BB-FE-%EC%9D%BC%EC%9B%90%EC%B9%99)
 - [⚒️ FE 코드 컨벤션](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%9A%92%EF%B8%8F-FE-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- [📱 FE 기술 스택 선정 이유](https://github.com/woowacourse-teams/2025-ah-madda/wiki/FE-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
 
 ## 💾 백엔드
 - [☝️ BE 일원칙](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%98%9D%EF%B8%8FBE-%EC%9D%BC%EC%9B%90%EC%B9%99)
