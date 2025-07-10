@@ -209,7 +209,7 @@ void 회원_생성_성공() {
 }
 ```
 
-4.1.2 when과 then이 같이 있는 경우 // when // then 으로 주석을 작성한다. 
+4.1.2 when과 then이 같이 있는 경우 `// when // then` 으로 주석을 작성한다. 
 ```java
 @Test
 void 없는_회원_조회시_예외가_발생한다() {
@@ -238,7 +238,7 @@ void 회원을_삭제한다() {
 }
 ```
 
-4.2.3 예외를 검증하는 테스트의 경우, ~_예외가_발생한다 형식으로 메서드 이름을 작성한다.
+4.2.3 예외를 검증하는 테스트는 `~_예외가_발생한다` 형식으로 메서드 이름을 작성한다.
 ```java
 @Test
 void 존재하지_않는_상품이면_예외가_발생한다() {
@@ -259,9 +259,7 @@ void 여러_필드를_검증한다() {
 
 ## 5. 주석
 
-### 5.1 주석은 필요시에만 작성한다.
-
-### 5.2 함수 주석은 사유-param-return 순으로 작성한다.
+### 5.1 함수 주석이 필요하다면, 사유-param-return 순으로 작성한다.
 ```java
 /**
  * 상품을 조회한다.
@@ -274,7 +272,7 @@ public Product findProduct(Long id) {
 }
 ```
 
-### 5.3 한 줄 주석은 코드 위에 작성한다.
+### 5.2 한 줄 주석이 필요하다면, 코드 위에 작성한다.
 ```java
 // 이름 검증
 if (name == null || name.isBlank()) {
@@ -284,27 +282,7 @@ if (name == null || name.isBlank()) {
 
 ## 6. DTO 컨벤션
 
-### 6.1 DTO 클래스 이름은 XXXRequest, XXXResponse 형식으로 작성한다.
-```java
-public record ProductCreateRequest(
-        @NotBlank String name,
-        @NotNull Integer price
-) {
-}
-
-```
-
-### 6.2 요청 DTO에서는 **@NotNull, @NotBlank**만 사용해 유효성 검증을 수행한다.
-```java
-public record MemberUpdateRequest(
-        @NotBlank String name,
-        @NotBlank String email
-) {
-}
-
-```
-
-### 6.3 DTO는 record로 생성한다.
+### 6.1 DTO는 record로 생성한다.
 ```java
 public record ProductResponse(
         long productId,
@@ -314,7 +292,17 @@ public record ProductResponse(
 }
 ```
 
-## 7. DB 컨벤션
+### 6.2 DTO 클래스 이름은 XXXRequest, XXXResponse 형식으로 작성한다.
+```java
+public record ProductCreateRequest(
+        @NotBlank String name,
+        @NotNull Integer price
+) {
+}
+
+```
+
+## 7. 데이터베이스
 
 ### 7.1 테이블
 
@@ -335,33 +323,22 @@ public record ProductResponse(
 7.2.1 항상 단수형을 사용한다.
 ```sql
 CREATE TABLE member (
-    member_id BIGINT PRIMARY KEY,
     name VARCHAR(255)
 );
 ```
 
-7.2.2 기본 키 이름을 단순히 id로 사용하지 않는다.
+7.2.2 항상 소문자로 작성한다.
 ```sql
 CREATE TABLE reservation (
-    reservation_id BIGINT PRIMARY KEY,
-    member_id BIGINT
-);
-```
-
-7.2.3 항상 소문자로 작성한다.
-```sql
-CREATE TABLE reservation (
-    reservation_id BIGINT PRIMARY KEY,
     date DATE
 );
 ```
 
-7.2.4 의미 전달이 어려운 경우 등 고유명사에 한해 예외를 허용한다.
+7.2.3 기본 키 이름을 단순히 id로 사용하지 않는다.
 ```sql
-CREATE TABLE kakao_user (
-    kakao_user_id BIGINT PRIMARY KEY,
-    kakao_id VARCHAR(255),
-    nickname VARCHAR(255)
+CREATE TABLE reservation (
+    reservation_id BIGINT PRIMARY KEY,
+    member_id BIGINT
 );
 ```
 
