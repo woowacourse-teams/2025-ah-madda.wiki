@@ -6,3 +6,4 @@
 🎨 프론트엔드
 
 💾 백엔드
+- [☝️ 팀문화](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%98%9D%EF%B8%8F%EC%9D%BC%EC%9B%90%EC%B9%99)
