@@ -6,17 +6,81 @@
 ### 2.1 클래스 
 
 2.1.1 클래스 상수, 멤버 변수, Static 메서드, Instatnce 메서드순으로 선언한다.
+```java
+public class Example {
+
+    private static final String SYSTEM_NAME = "Example";
+
+    private static int count;
+
+    private String name;
+
+    public static int getCount() {
+        return count;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+```
 
 2.1.2 final은 기본적으로 붙이지 않는다. 필요한 경우에만 붙인다.
+```java
+public class Example {
+
+    private final String id;  // 불변성을 보장해야 할 때만 final 사용
+
+    private String name;  // 기본적으로 final 미사용
+
+    public Example(String id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+```
 
 2.1.3 entity 클래스에는 equals, hashcode, toString을 기본적으로 선언하지 않는다. 필요한 경우에만 선언한다. 
+```java
+@Entity
+public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long productId;
+
+    private String name;
+
+    // 필요 시 명확한 이유를 설명하고 equals, hashCode 작성
+}
+```
 
 ## 3. 개행 
 ### 3.1 공통
 
 3.1.1 첫번째 필드는 개행을 추가한뒤 선언한다.
+```java
+@Getter
+public class Example {
+
+    private String name;
+
+    private int age;
+}
+```
 
 3.1.2 매개변수 시그니처가 120줄이 넘어갈 경우, 인자당 개행을 추가한다.
+```java
+public Example createExample(
+        String arg1,
+        String arg2,
+        String arg3,
+        String arg4,
+        String arg5
+) {
+    return new Example();
+}
+```
 
 3.1.3 어노테이션이 붙은 필드는 개행을 추가한다.
 ```java
@@ -55,7 +119,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 }
 ```
 
-3.1.5 여러 줄에 걸친 생성자 또는 메서드 호출 시, 닫는 괄호 )는 마지막 인자 다음 줄에 단독으로 배치한다.
+3.1.5 여러 줄에 걸쳐 메서드를 호출할 때, 마지막 인자에 개행을 추가한다.
 ```java
 Command command = new Command(
     arg1,
@@ -63,7 +127,7 @@ Command command = new Command(
 );
 ```
 
-3.1.6 메서드 내부에서는 행동 단위나 의미(컨텍스트)가 바뀌는 지점에서 개행을 통해 코드를 시각적으로 구분한다.
+3.1.6 메서드 내부에서는 행동 단위 또는 의미가 바뀌는 지점에서 개행을 추가한다.
 ```java
 void method() {
     User user = createUser();
@@ -76,38 +140,22 @@ void method() {
 
 ### 3.2 Controller 
 
-3.2.1 API Controller의 응답을 생성할떄는 ResponseEnity만 사용한다. 
-
-3.2.2 ResponseEntity에서 메서드 체이닝 마다 개행을 추가한다.
+3.2.1 API Controller의 응답은 ResponseEntity만 사용한다.
 ```java
-@PostMapping("/logout")
-public ResponseEntity<Void> logout(HttpServletResponse response) {
-    responseHandler.expire(response);
-    return ResponseEntity
-               .ok()
-               .build();
+@PostMapping("/ping")
+public ResponseEntity<String> ping() {
+    return ResponseEntity.ok("pong");
 }
-```
-
-3.3.3 매개변수의 어노테이션은 한줄로 한다. 
-```java
-    @PostMapping("/signup")
-    public ResponseEntity<MemberResponse> signUp(
-            @RequestBody @Valid SignUpRequest signUpRequest,
-            @RequestBody @Valid SignUpRequest signUp
-    ) {
-
-    }
 ```
 
 ### 3.3 stream 메서드는 점(.) 마다 개행한다.
 ```java
-    public List<MyReservationInfo> findMyReservations(Member member) {
-	      List<MemberReservation> memberReservation = memberReservationRepository.findByMemberId(member.getId());
-        return memberReservation.stream()
-                .map(this::add)
-                .toList();
-    }
+public List<ProductResponse> findAvailableProducts() {
+    return productRepository.findAll()
+            .stream()
+            .filter(Product::isAvailable)
+            .map(ProductResponse::from)
+            .sorted(Comparator.comparing(ProductRespons
 ```  
 
 ### 3.4 Record 클래스 
@@ -147,89 +195,174 @@ public record MemberReservationRequest(
 ### 4.1 Test 코드는 given, when, then 양식으로 작성한다.
 
 4.1.1 ’ // ‘이후에 스페이스를 한번 사용한다.
+```java
+@Test
+void 회원_생성_성공() {
+    // given
+    Member member = new Member("name");
 
-4.1.2 when & then이 같이 있는 경우 // when // then 으로 주석을 작성한다. 
+    // when
+    memberRepository.save(member);
+
+    // then
+    assertThat(member.getId()).isNotNull();
+}
+```
+
+4.1.2 when과 then이 같이 있는 경우 // when // then 으로 주석을 작성한다. 
+```java
+@Test
+void 없는_회원_조회시_예외가_발생한다() {
+    // when // then
+    assertThatThrownBy(() -> memberService.findById(-1L))
+            .isInstanceOf(MemberNotFoundException.class);
+}
+
+```
 
 ### 4.2 @DisplayName을 쓰지 않고 메서드명을 한글로 작성한다.
 
 4.2.1 띄어쓰기가 필요한 경우에는 언더바(_)를 사용하여 단어를 구분한다.
+```java
+@Test
+void 회원_정보를_수정한다() {
+    ...
+}
+```
 
 4.2.2 메서드 이름은 명령형 어조로 작성한다.
+```java
+@Test
+void 회원을_삭제한다() {
+    ...
+}
+```
 
 4.2.3 예외를 검증하는 테스트의 경우, ~_예외가_발생한다 형식으로 메서드 이름을 작성한다.
+```java
+@Test
+void 존재하지_않는_상품이면_예외가_발생한다() {
+    ...
+}
+```
 
-### 4.3 assertAll 대신 assertSoftly를 사용한다.
+### 4.3 여러번의 검증이 필요할 경우, assertSoftly를 사용한다.
+```java
+@Test
+void 여러_필드를_검증한다() {
+    SoftAssertions.assertSoftly(softly -> {
+        softly.assertThat("abc").startsWith("a");
+        softly.assertThat(10).isGreaterThan(5);
+    });
+}
+```
 
 ## 5. 주석
 
 ### 5.1 주석은 필요시에만 작성한다.
-```java
-    /**
-     * need some help
-     * @param reservationTimeCreate
-     * @return ReservationTimeResponse
-     */
-    @Transactional
-    public ReservationTimeResponse create(ReservationTimeCreate reservationTimeCreate) {
-        LocalTime time = reservationTimeCreate.startAt();
-        if (reservationTimeRepository.existsByStartAt(time)) {
-            throw new BadRequestException(ErrorType.DUPLICATED_RESERVATION_TIME_ERROR);
-        }
-
-        ReservationTime reservationTime = new ReservationTime(time);
-        return ReservationTimeResponse.from(reservationTimeRepository.save(reservationTime));
-    }
-```
 
 ### 5.2 함수 주석은 사유-param-return 순으로 작성한다.
-
-### 5.3 한 줄 주석은 주석이 필요한 코드 위에 작성한다.
 ```java
-    /**
-     * need some help
-     * @param reservationTimeCreate
-     * @return
-     */
-    @Transactional
-    public ReservationTimeResponse create(ReservationTimeCreate reservationTimeCreate) {
-        LocalTime time = reservationTimeCreate.startAt();
-        if (reservationTimeRepository.existsByStartAt(time)) {
-            throw new BadRequestException(ErrorType.DUPLICATED_RESERVATION_TIME_ERROR);
-        }
-        // 도와줘 냥인 제발...
-        ReservationTime reservationTime = new ReservationTime(time); 
-        return ReservationTimeResponse.from(reservationTimeRepository.save(reservationTime));
-    }
+/**
+ * 상품을 조회한다.
+ *
+ * @param id 조회할 상품의 ID
+ * @return 조회된 상품
+ */
+public Product findProduct(Long id) {
+    ...
+}
+```
+
+### 5.3 한 줄 주석은 코드 위에 작성한다.
+```java
+// 이름 검증
+if (name == null || name.isBlank()) {
+    throw new IllegalArgumentException("이름은 필수입니다.");
+}
 ```
 
 ## 6. DTO 컨벤션
 
 ### 6.1 DTO 클래스 이름은 XXXRequest, XXXResponse 형식으로 작성한다.
+```java
+public record ProductCreateRequest(
+        @NotBlank String name,
+        @NotNull Integer price
+) {
+}
+
+```
+
 ### 6.2 요청 DTO에서는 **@NotNull, @NotBlank**만 사용해 유효성 검증을 수행한다.
-### 6.3 DTO는 **record**를 이용해 생성한다.
+```java
+public record MemberUpdateRequest(
+        @NotBlank String name,
+        @NotBlank String email
+) {
+}
 
-## 7. 도메인 컨벤션 
+```
 
-### 7.1 도메인에서도 null 검증을 진행한다.
+### 6.3 DTO는 record로 생성한다.
+```java
+public record ProductResponse(
+        long productId,
+        String name,
+        int price
+) {
+}
+```
 
-## 8. DB 컨벤션
+## 7. DB 컨벤션
 
-### 8.1 테이블
+### 7.1 테이블
 
-8.1.1 테이블명은 집합명사(collective noun) 사용을 권장한다.
+7.1.1 테이블명은 집합명사(collective noun) 사용을 권장한다.
 
-8.1.2 복수형 사용은 허용하지만, 가급적 단수형을 사용한다. 예) staff, employee
+예시) members, reservations
 
-8.1.3 tbl_과 같은 접두사는 사용하지 않는다.
+7.1.2 복수형 사용은 허용하지만, 가급적 단수형을 사용한다.
 
-### 8.2 컬럼
+예시) staff, employee
 
-8.2.1 항상 단수형을 사용한다.
+7.1.3 tbl_과 같은 접두사는 사용하지 않는다.
 
-8.2.2 기본 키 이름을 단순히 id로 사용하지 않는다.
+예시) ❌ tbl_member → ✅ member
 
-8.2.3 항상 소문자로 작성한다.
+### 7.2 컬럼
 
-8.2.4 의미 전달이 어려운 경우 등 고유명사에 한해 예외를 허용한다.
+7.2.1 항상 단수형을 사용한다.
+```sql
+CREATE TABLE member (
+    member_id BIGINT PRIMARY KEY,
+    name VARCHAR(255)
+);
+```
 
-<p align="right"><i>Version 1.0</i></p>
+7.2.2 기본 키 이름을 단순히 id로 사용하지 않는다.
+```sql
+CREATE TABLE reservation (
+    reservation_id BIGINT PRIMARY KEY,
+    member_id BIGINT
+);
+```
+
+7.2.3 항상 소문자로 작성한다.
+```sql
+CREATE TABLE reservation (
+    reservation_id BIGINT PRIMARY KEY,
+    date DATE
+);
+```
+
+7.2.4 의미 전달이 어려운 경우 등 고유명사에 한해 예외를 허용한다.
+```sql
+CREATE TABLE kakao_user (
+    kakao_user_id BIGINT PRIMARY KEY,
+    kakao_id VARCHAR(255),
+    nickname VARCHAR(255)
+);
+```
+
+<p align="right"><i>Version 1.1</i></p>
