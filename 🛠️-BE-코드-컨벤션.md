@@ -244,8 +244,8 @@ class MemberServiceTest {
 }
 ```
 
-### 5.9 PR을 올리기 전에 커버리지를 검증한다.
-<img width="1250" height="450" alt="스크린샷 2025-07-11 13 35 08" src="https://github.com/user-attachments/assets/ec020c12-6dc0-4e4c-8579-8c40c67f6f71" />
+### 5.9 PR을 올리기 전에 IntelliJ의 커버리지 테스트로 "의미 있는 동작 단위"가 모두 테스트되고 있는지 확인한다.
+<img width="737" height="81" alt="image" src="https://github.com/user-attachments/assets/e9535b30-8dfa-4edb-8d61-99bffd7b0191" />
 
 
 ### 5.10 Test Fixture는 헬퍼 메서드를 사용한다.
