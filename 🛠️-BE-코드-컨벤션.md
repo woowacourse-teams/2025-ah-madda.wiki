@@ -228,6 +228,45 @@ void 여러_필드를_검증한다() {
 }
 ```
 
+### 5.7 서비스 기능을 SpringBootTest를 사용한 통합 테스트로 서비스 기능을 검증한다.
+```java
+@SpringBootTest
+class MemberServiceTest {
+    ...
+}
+```
+
+### 5.8 테스트 클래스에 @Transcational을 사용한다.
+```java
+@Transactional
+class MemberServiceTest {
+    ...
+}
+```
+
+### 5.9 PR을 올리기 전에 커버리지를 검증한다.
+
+### 5.10 Test Fixture는 헬퍼 메서드를 사용한다.
+```java
+private Order createTestOrder(String customerId, double amount) {
+        return new Order(customerId, amount);
+}
+```
+
+### 5.11 var, sut를 사용한다.
+```java
+class CalculatorTest {
+
+    private Calculator sut;
+
+    @Test
+    void 두_정수를_더한다() {
+        var actualSum = sut.add(1, 2);
+    }
+}
+```
+
+
 ## 6. DTO 규칙
 
 ### 6.1 DTO는 record로 생성한다.
