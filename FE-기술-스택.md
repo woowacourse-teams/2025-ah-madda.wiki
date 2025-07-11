@@ -51,3 +51,5 @@
 <img width="796" height="378" alt="스크린샷 2025-07-10 오전 11 40 00" src="https://github.com/user-attachments/assets/f5188d22-487f-4c58-814e-35f300daf6aa" />
 <img width="766" height="328" alt="스크린샷 2025-07-10 오전 11 46 26 1" src="https://github.com/user-attachments/assets/222f8095-0481-42d2-ba90-ea6c69e0f1b9" />
 
+<p align="right"><i>Version 1.0</i></p>
+
