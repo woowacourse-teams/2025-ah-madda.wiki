@@ -228,7 +228,7 @@ void 여러_필드를_검증한다() {
 }
 ```
 
-### 5.7 서비스 기능을 SpringBootTest를 사용한 통합 테스트로 서비스 기능을 검증한다.
+### 5.7 "의미 있는 동작 단위"를 검증하기 위해 통합 테스트가 필요한 경우, @SpringBootTest를 사용한다.
 ```java
 @SpringBootTest
 class MemberServiceTest {
@@ -236,7 +236,7 @@ class MemberServiceTest {
 }
 ```
 
-### 5.8 테스트 클래스에 @Transcational을 사용한다.
+### 5.8 테스트 수행 후 롤백이 필요한 경우, @Transactional을 사용한다.
 ```java
 @Transactional
 class MemberServiceTest {
@@ -248,14 +248,14 @@ class MemberServiceTest {
 <img width="737" height="81" alt="image" src="https://github.com/user-attachments/assets/e9535b30-8dfa-4edb-8d61-99bffd7b0191" />
 
 
-### 5.10 Test Fixture는 헬퍼 메서드를 사용한다.
+### 5.10 테스트 픽스처가 필요한 경우, 가능한 한 헬퍼 메서드를 활용한다.
 ```java
 private Order createTestOrder(String customerId, double amount) {
         return new Order(customerId, amount);
 }
 ```
 
-### 5.11 var, sut를 사용한다.
+### 5.11 테스트 대상 객체는 `sut(System Under Test)`이라는 이름을 사용한다.
 ```java
 class CalculatorTest {
 
@@ -268,6 +268,13 @@ class CalculatorTest {
 }
 ```
 
+### 5.12 지역 변수 선언에는 `var`를 사용한다.
+```java
+@Test
+void 두_정수를_더한다() {
+    var actualSum = sut.add(1, 2);
+}
+```
 
 ## 6. DTO 규칙
 
@@ -313,4 +320,4 @@ CREATE TABLE reservation (
 );
 ```
 
-<p align="right"><i>Version 2.0</i></p>
+<p align="right"><i>Version 2.1</i></p>
