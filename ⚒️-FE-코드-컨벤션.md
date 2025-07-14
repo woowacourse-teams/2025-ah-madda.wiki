@@ -66,10 +66,10 @@
 
 ## 컴포넌트
 
-- 리액트 컴포넌트만 `PascalCase` 사용하도록 해요.
+- 리액트 컴포넌트,도메인 요소만 `PascalCase` 사용하도록 해요.
     - PascalCase를 통해 리액트가 컴포넌트로 인식하도록 해요.
-    - 그 외에는 `camelCase`를 사용해요. ex) type, d.ts파일, ts파일
-- 의미없는 div 또는 컴포넌트 최상단은 fragment 사용해요.
+    - 여기서 말하는 도메인이란, 우리가 폴더구조상 정한 컨벤션이에요. ex) Cart, Product, Order
+    - 그 외에는 `camelCase`를 사용해요. ex) type, d.ts파일, ts파일- 의미없는 div 또는 컴포넌트 최상단은 fragment 사용해요.
     - 불필요한 DOM 노드로 인한 CSS 레이아웃 깨짐을 방지해요.
     
     ```jsx
@@ -137,4 +137,4 @@
     - 스타일 조합, 조건부 렌더링, 임시 스타일 적용이 가능해서예요.
 - svg 파일 사용시 네이밍은 `PascalCase` 로 해요.
     - 예시 : LeftArrow.svg
-<p align="right"><i>Version 1.0</i></p>
+<p align="right"><i>Version 1.1</i></p>
