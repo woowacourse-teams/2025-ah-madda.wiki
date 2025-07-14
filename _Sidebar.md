@@ -13,3 +13,4 @@
 - [☝️ BE 일원칙](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%98%9D%EF%B8%8FBE-%EC%9D%BC%EC%9B%90%EC%B9%99)
 - [⚙️ BE 기술 스택](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%E2%9A%99%EF%B8%8F-BE-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
 - [🛠️ BE 코드 컨벤션](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%9B%A0%EF%B8%8F-BE-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- [📂 BE 패키지 구조](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%93%82-BE-%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B5%AC%EC%A1%B0)
