@@ -221,7 +221,7 @@ void 존재하지_않는_상품이면_예외가_발생한다() {
 ```java
 @Test
 void 여러_필드를_검증한다() {
-    SoftAssertions.assertSoftly(softly -> {
+    assertSoftly(softly -> {
         softly.assertThat("abc").startsWith("a");
         softly.assertThat(10).isGreaterThan(5);
     });
@@ -276,6 +276,18 @@ void 두_정수를_더한다() {
 }
 ```
 
+### 5.13 테스트에서는 static import를 사용한다.
+```java
+
+@Test
+void 여러_필드를_검증한다() {
+    assertSoftly(softly -> {
+        softly.assertThat("abc").startsWith("a");
+        softly.assertThat(10).isGreaterThan(5);
+    });
+}
+```
+
 ## 6. DTO 규칙
 
 ### 6.1 DTO는 record로 생성한다.
@@ -320,4 +332,4 @@ CREATE TABLE reservation (
 );
 ```
 
-<p align="right"><i>Version 2.1</i></p>
+<p align="right"><i>Version 2.2</i></p>
