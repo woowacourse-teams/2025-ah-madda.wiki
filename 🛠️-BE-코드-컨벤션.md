@@ -230,7 +230,7 @@ void 여러_필드를_검증한다() {
 
 ### 5.7 "의미 있는 동작 단위"를 검증하기 위해 통합 테스트가 필요한 경우, @SpringBootTest를 사용한다.
 ```java
-@SpringBootTest
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
 class MemberServiceTest {
     ...
 }
@@ -332,4 +332,4 @@ CREATE TABLE reservation (
 );
 ```
 
-<p align="right"><i>Version 2.2</i></p>
+<p align="right"><i>Version 3.0</i></p>
