@@ -53,6 +53,73 @@ public class Product {
 }
 ```
 
+### 2.4 모든 private 메서드는 public 메서드 하단에 위치시킨다.
+```java
+public class Member {
+
+    private String name;
+    private int age;
+
+    public void updateName(String newName) {
+        validateName(newName);
+        this.name = newName;
+    }
+
+    public void celebrateBirthday() {
+        if (!isAdult()) {
+            throw new IllegalStateException("미성년자는 생일 축하 대상이 아닙니다.");
+        }
+        this.age++;
+    }
+
+    private void validateName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("이름은 필수입니다.");
+        }
+    }
+
+    private boolean isAdult() {
+        return this.age >= 20;
+    }
+}
+```
+
+### 2.5 예외적으로, getter, equals, hashCode, toString 등 Java 객체의 기본 메서드는 private 메서드보다 하단에 위치시킨다.
+```java
+public class Member {
+
+    public void updateName(String newName) {
+        validateName(newName);
+        this.name = newName;
+    }
+
+    private void validateName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("이름은 필수입니다.");
+        }
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        ...
+    }
+
+    @Override
+    public int hashCode() {
+        ...
+    }
+
+    @Override
+    public String toString() {
+        ...
+    }
+}
+```
+
 ## 3. 개행 규칙
 ### 3.1 클래스, 인터페이스, 레코드 선언 아래에 개행을 추가한다.
 ```java
@@ -332,4 +399,4 @@ CREATE TABLE reservation (
 );
 ```
 
-<p align="right"><i>Version 3.0</i></p>
+<p align="right"><i>Version 4.0</i></p>
