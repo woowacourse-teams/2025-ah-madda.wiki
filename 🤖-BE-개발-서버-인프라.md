@@ -39,6 +39,11 @@ EC2에 ssh로 접속해 기존 컨테이너를 삭제하고
 이제는 수동으로 배포하느라 시간을 쓰지 않아도 되고,  
 언제든지 **신뢰할 수 있는 배포 흐름**을 유지할 수 있게 되었어요.
 
+# 인프라
+<img width="910" height="676" alt="스크린샷 2025-07-24 21 53 00" src="https://github.com/user-attachments/assets/85624987-167a-4813-b482-fa1a07ccbc8e" />
+
+<p align="right"><i>Version 2.2</i></p>
+
 ### ❓ 비용은 어떻게 하고 있나요?
 
 네, 당연히 비용적인 고려를 하지 않을 수는 없었어요.  
@@ -51,8 +56,3 @@ EC2에 ssh로 접속해 기존 컨테이너를 삭제하고
 그 결과, **비용은 전혀 들지 않으면서도**  
 **배포 자동화는 아주 쾌적하게 구성할 수 있었어요.**
 
-
-# 인프라
-<img width="910" height="676" alt="스크린샷 2025-07-24 21 53 00" src="https://github.com/user-attachments/assets/85624987-167a-4813-b482-fa1a07ccbc8e" />
-
-<p align="right"><i>Version 2.2</i></p>
