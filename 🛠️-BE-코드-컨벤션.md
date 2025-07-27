@@ -27,11 +27,10 @@ public class Example {
 ```java
 public class Example {
 
-    private final String id;  // 불변성을 보장해야 할 때만 final 사용
+    private final String id;
+    private final String name;
 
-    private String name;  // 기본적으로 final 미사용
-
-    public Example(String id, String name) {
+    public Example(final String id, final String name) {
         this.id = id;
         this.name = name;
     }
@@ -399,4 +398,4 @@ CREATE TABLE reservation (
 );
 ```
 
-<p align="right"><i>Version 4.0</i></p>
+<p align="right"><i>Version 4.1</i></p>
