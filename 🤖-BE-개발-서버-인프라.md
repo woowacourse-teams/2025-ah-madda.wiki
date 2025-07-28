@@ -40,7 +40,7 @@ EC2에 ssh로 접속해 기존 컨테이너를 삭제하고
 언제든지 **신뢰할 수 있는 배포 흐름**을 유지할 수 있게 되었어요.
 
 # 인프라
-<img width="1198" height="900" alt="image" src="https://github.com/user-attachments/assets/2a6e99ce-4e07-43c4-bbf2-a83d822f24d5" />
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/2a6e99ce-4e07-43c4-bbf2-a83d822f24d5" />
 
 ### ❓ 비용은 어떻게 하고 있나요?
 
