@@ -121,18 +121,17 @@ prod 환경에서는 logback을 이용해 CloudWatch로 직접 전송하도록 �
 ## Debug(디버그)
 Info 메시지만으로는 부족할 때, 매우 세분화된(fine-grained) 정보를 남깁니다.
 
+### Reference  
+Troubleshooting JAVA: 자바 잘 읽는 법  
+라우렌 치우 스필커 지음
 
 ### ❓ 로그를 남길 때, 무엇을 고민하나요?
 
-우리는 로그를 그저 남기기보다   
+저희는 로그를 그저 남기기보다   
 "무엇을 기록할지, 왜 기록하는지"를 항상 함께 고민하고 있어요.
 
 아직 경험이 많지 않아 부족할 수도 있지만,  
 그만큼 더 깊이 생각하고, 더 나은 방향을 찾기 위해 노력하고 있어요.
-
-## Reference  
-Troubleshooting JAVA: 자바 잘 읽는 법  
-라우렌 치우 스필커 지음
 
 # 📊 메트릭 관련 기술
 
@@ -203,4 +202,4 @@ management:
 메트릭을 하나씩 열어가며 배우고 있어요.
 
 
-<p align="right"><i>Version 4.0</i></p>
+<p align="right"><i>Version 4.1</i></p>
