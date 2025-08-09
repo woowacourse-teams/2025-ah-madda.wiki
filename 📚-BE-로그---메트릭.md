@@ -22,7 +22,7 @@
 Info 메시지만으로는 부족할 때, 매우 세분화된(fine-grained) 정보를 남깁니다.
 
 
-## ❓ 로그를 남길 때, 무엇을 고민하나요?
+### ❓ 로그를 남길 때, 무엇을 고민하나요?
 
 우리는 로그를 그저 남기기보다   
 "무엇을 기록할지, 왜 기록하는지"를 항상 함께 고민하고 있어요.
@@ -34,7 +34,7 @@ Info 메시지만으로는 부족할 때, 매우 세분화된(fine-grained) 정�
 Troubleshooting JAVA: 자바 잘 읽는 법  
 라우렌 치우 스필커 지음
 
-# 📜 로깅 프레임워크
+# 📜 로깅 관련 기술
 
 우리가 사용하고 있는 로깅 관련 기술들은 이래요.
 
@@ -42,14 +42,14 @@ Troubleshooting JAVA: 자바 잘 읽는 법
 - **클라우드 로깅**: AWS CloudWatch
 
 
-## ❓ 왜 이렇게 했나요?
+### ❓ 왜 이렇게 했나요?
 
 Logback 말고도 Logback의 성능적인 한계를 개선한 `log4j2` 같은 라이브러리가 있어요.  
 하지만 저희는 아직 성능을 최적화해야 할 단계가 아니고, **서비스를 얼마나 안정적으로 운영할 수 있는지**가 더 중요하다고 생각했어요.  
 그래서 익숙하게 사용해왔고 레퍼런스가 많은 Logback을 선택해 본질적인 운영 안정성에 집중하기로 했고,  
 추후 성능 문제가 실제로 발생한다면 `log4j2` 도입을 검토할 예정이에요.
 
-또한, 저희 팀운 대부분 과거에 **ELK 스택**이나 **Loki + Grafana**를 이용해 로그 시스템을 직접 구축한 경험이 있어요.  
+또한, 저희 팀원들 대부분 과거에 **ELK 스택**이나 **Loki + Grafana**를 이용해 로그 시스템을 직접 구축한 경험이 있어요.  
 하지만 실제로 운영해보니 현재 프로젝트 규모와 상황에서는 너무 무겁고 과한 선택이라고 느꼈어요.  
 AWS CloudWatch만으로도 충분히 모니터링이 가능하고, 비용 부담도 크지 않을 것으로 판단해  
 이번 프로젝트에서는 CloudWatch를 사용하기로 했어요. 
@@ -133,6 +133,74 @@ prod 환경에서는 logback을 이용해 CloudWatch로 직접 전송하도록 �
 만약 전송 과정에서 오류가 발생하면 로그를 전혀 확인하지 못하기 때문이에요.  
 그래서 file에도 함께 저장하고 있고,  
 저장은 컨테이너 볼륨을 통해 EC2 내부 디스크에 남기고 있어요.
+
+# 📊 메트릭 관련 기술
+
+우리가 사용하고 있는 메트릭 관련 기술들은 이래요.
+
+- **메트릭 수집**: Micrometer (Spring Actuator)
+- **클라우드 모니터링**: AWS CloudWatch
+
+### ❓ 왜 이렇게 했나요?
+Micrometer를 사용하기 위해 **Spring Actuator** 의존성을 추가했어요.  
+사실 메트릭 정보를 수집 및 전송하는 데에는 Micrometer만으로도 충분하지만,  
+Spring에서는 Micrometer 사용을 Actuator 기반으로 구성해두었기 때문에  
+Actuator를 함께 사용하는 것이 훨씬 자연스럽고 편리해요. 
+덕분에 다양한 메트릭을 손쉽게 설정하고 관리할 수 있어요.
+
+또한, 앞서 로깅에서 설명한 것처럼  
+저희 팀원 대부분이 과거에 Prometheus, Grafana, New Relic 등  
+여러 메트릭 모니터링 기술을 도입해본 경험이 있어요.  
+하지만 이번 프로젝트에서는 **CloudWatch만으로도 충분**하다고 판단했고,  
+비용 부담도 크지 않아 CloudWatch를 최종 선택했어요.
+
+## 환경별 메트릭 전략
+
+### Local 환경
+
+```yaml
+management:
+  metrics:
+    enable:
+      all: false
+```
+
+### ❓ 왜 이렇게 했나요?
+로컬 환경에서는 메트릭을 굳이 수집하거나 전송할 필요가 없다고 판단했어요.  
+개발 단계에서는 로그만으로도 충분히 원인을 파악할 수 있고,  
+불필요한 메트릭 수집은 오히려 노트북의 CPU·메모리 자원과 네트워크를 불필요하게 소모할 수 있기 때문이에요.
+
+### Dev / Prod 환경
+
+```yaml
+management:
+  metrics:
+    enable:
+      system.cpu.usage: true
+      jvm.memory.used: true
+      jvm.memory.max: true
+      http.server.requests: true
+      tomcat.threads: true
+      app.health.status: true
+      executor: true
+      hikaricp.connections.active: true
+      hikaricp.connections.pending: true
+      hikaricp.connections.max: true
+      hikaricp.connections.timeout: true
+```
+
+### ❓ 왜 이렇게 했나요?
+
+개발 환경에서는 필요할 경우 다양한 부하를 걸어보며 실험할 수 있고,  
+운영 환경에서는 메트릭 정보를 수집해 서비스 상태를 모니터링할 수 있어요.  
+
+하지만 불필요한 메트릭까지 전부 수집하면 성능에 영향을 줄 수 있다고 판단해,  
+각 메트릭을 하나씩 공부하면서 **필요하다고 판단되는 것만 선택적으로 활성화**하고 있어요.
+
+만약 기존처럼 Grafana처럼 대시보드를 손쉽게 만들 수 있는 모니터링 도구를 사용했다면  
+모든 메트릭을 전송했을 수도 있지만,  
+이번에는 CloudWatch에서 대시보드를 직접 구성해보면서  
+메트릭을 하나씩 열어가며 배우고 있어요.
 
 
 <p align="right"><i>Version 3.0</i></p>
