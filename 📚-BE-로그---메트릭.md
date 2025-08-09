@@ -42,9 +42,9 @@ AWS CloudWatch만으로도 충분히 모니터링이 가능하고, 비용 부담
 
 ```xml
 <!-- logback-spring-local.xml -->
-<logger name="com.ahmadda" level="TRACE">
+<root level="INFO">
     <appender-ref ref="console-appender"/>
-</logger>
+</root>
 ```
 
 - 출력 대상: 컬러 콘솔
@@ -54,9 +54,9 @@ AWS CloudWatch만으로도 충분히 모니터링이 가능하고, 비용 부담
 
 ```xml
 <!-- logback-spring-dev.xml -->
-<logger name="com.ahmadda" level="TRACE">
-    <appender-ref ref="colorless-console-appender"/>
-</logger>
+<root level="INFO">
+    <appender-ref ref="console-colorless-appender"/>
+</root>
 ```
 
 - 출력 대상: 콘솔(컬러 없음) + CloudWatch
@@ -74,10 +74,10 @@ dev 환경에서는 **docker 로그 드라이버**를 이용해 CloudWatch로 �
 ```xml
 <!-- logback-spring-prod.xml -->
 <root level="INFO">
-    <appender-ref ref="info-appender"/>
-    <appender-ref ref="warn-appender"/>
-    <appender-ref ref="error-appender"/>
-    <appender-ref ref="cloudwatch-appender"/>
+    <appender-ref ref="file-info-appender"/>
+    <appender-ref ref="file-warn-appender"/>
+    <appender-ref ref="file-error-appender"/>
+    <appender-ref ref="cloudwatch-info-threshold-appender"/>
 </root>
 ```
 
