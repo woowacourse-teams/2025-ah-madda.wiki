@@ -105,7 +105,7 @@ dev 환경에서는 **docker 로그 드라이버**를 이용해 CloudWatch로 �
 배포 자동화 시 docker 이미지 태그와 동일하게 CloudWatch 로그 스트림을 지정할 수 있어서  
 특정 배포 버전의 로그를 더 쉽게 추적하고 버그를 빠르게 찾을 수 있어요.
 
-### 3. Prod 환경 (`prod`)
+### Prod 환경
 
 ```xml
 <!-- logback-spring-prod.xml -->
@@ -203,4 +203,4 @@ management:
 메트릭을 하나씩 열어가며 배우고 있어요.
 
 
-<p align="right"><i>Version 3.0</i></p>
+<p align="right"><i>Version 4.0</i></p>
