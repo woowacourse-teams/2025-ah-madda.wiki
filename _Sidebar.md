@@ -16,5 +16,4 @@
 - [🛠️ BE 코드 컨벤션](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%9B%A0%EF%B8%8F-BE-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [📂 BE 패키지 구조](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%93%82-BE-%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B5%AC%EC%A1%B0)
 - [🤖 BE 개발 서버 인프라](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%A4%96-BE-%EA%B0%9C%EB%B0%9C-%EC%84%9C%EB%B2%84-%EC%9D%B8%ED%94%84%EB%9D%BC)
-- [📚 BE 로깅 전략](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%93%9A-BE-%EB%A1%9C%EA%B9%85-%EC%A0%84%EB%9E%B5)
-- [📝 BE 로깅 프레임워크](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%93%9D-%5BBE%5D-%EB%A1%9C%EA%B9%85-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC)
+- [📚 BE 로그 메트릭](https://github.com/woowacourse-teams/2025-ah-madda/wiki/%F0%9F%93%9A-BE-%EB%A1%9C%EA%B7%B8---%EB%A9%94%ED%8A%B8%EB%A6%AD)
