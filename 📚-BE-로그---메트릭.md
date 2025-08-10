@@ -63,7 +63,7 @@ AWS CloudWatch만으로도 충분히 모니터링이 가능하고, 비용 부담
 - 목적: 서버 로그를 CloudWatch로 모아 원격 모니터링 가능
 
 ### ❓ 설정에는 CloudWatch 관련 설정이 보이지 않는데요?
-네, logback 설정에는 CloudWatch로 전송하는 설정이 없어요.  
+네, dev 환경의 logback 설정에는 CloudWatch로 전송하는 설정이 없어요.  
 dev 환경에서는 **docker 로그 드라이버**를 이용해 CloudWatch로 전송하고 있기 때문이에요.  
 이 방식은 logback에 별도 설정을 추가하지 않아도 되고,  
 배포 자동화 시 docker 이미지 태그와 동일하게 CloudWatch 로그 스트림을 지정할 수 있어서  
@@ -214,4 +214,4 @@ management:
 메트릭을 하나씩 열어가며 배우고 있어요.
 
 
-<p align="right"><i>Version 4.1</i></p>
+<p align="right"><i>Version 4.2</i></p>
