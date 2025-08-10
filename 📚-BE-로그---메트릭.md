@@ -77,7 +77,9 @@ dev 환경에서는 **docker 로그 드라이버**를 이용해 CloudWatch로 �
     <appender-ref ref="file-info-appender"/>
     <appender-ref ref="file-warn-appender"/>
     <appender-ref ref="file-error-appender"/>
-    <appender-ref ref="cloudwatch-info-threshold-appender"/>
+    <appender-ref ref="cloudwatch-info-appender"/>
+    <appender-ref ref="cloudwatch-warn-appender"/>
+    <appender-ref ref="cloudwatch-error-appender"/>
 </root>
 ```
 
@@ -97,6 +99,14 @@ prod 환경에서는 logback을 이용해 CloudWatch로 직접 전송하도록 �
 만약 전송 과정에서 오류가 발생하면 로그를 전혀 확인하지 못하기 때문이에요.  
 그래서 file에도 함께 저장하고 있고,  
 저장은 컨테이너 볼륨을 통해 EC2 내부 디스크에 남기고 있어요.
+
+### ❓ 레벨별로 따로 관리하시네요?
+네, prod 환경에서는 로그 레벨별로 파일과 CloudWatch를 각각 분리해 관리하고 있어요.  
+이렇게 하면 원하는 레벨의 로그만 빠르게 확인할 수 있어,  
+운영 중 발생한 문제를 신속하게 파악하는 데 유리해요. 
+실제로 데모데이 때, 예외 로그가 한곳에 몰려 있어서  
+어떤 예외로 문제가 발생했는지 찾는 데 시간이 오래 걸린 경험이 있었어요.  
+그 이후로는 레벨별로 구분해 저장하도록 개선했습니다.
 
 # 📝 로그 레벨
 
