@@ -198,6 +198,7 @@ management:
       hikaricp.connections.pending: true
       hikaricp.connections.max: true
       hikaricp.connections.timeout: true
+      logback.events: true
 ```
 
 ### ❓ 왜 이렇게 했나요?
@@ -214,4 +215,4 @@ management:
 메트릭을 하나씩 열어가며 배우고 있어요.
 
 
-<p align="right"><i>Version 4.2</i></p>
+<p align="right"><i>Version 4.3</i></p>
