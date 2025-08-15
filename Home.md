@@ -1,5 +1,6 @@
+<br><br>
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ab3fb97e-8de5-4b7d-99ca-1e3f746df75c" alt="아맞다 이미지">
+  <img src="https://github.com/user-attachments/assets/8df19a69-bb23-4f39-935a-b320a53b44dc" alt="아맞다 이미지">
 </p>
 
 ## 아맞다 소개
@@ -15,4 +16,4 @@
 | <img src="https://avatars.githubusercontent.com/u/108217858?v=4" width="150"> | <img src="https://avatars.githubusercontent.com/u/126966681?v=4" width="150"> | <img src="https://avatars.githubusercontent.com/u/91647696?v=4" width="150"> | <img src="https://avatars.githubusercontent.com/u/118044367?v=4" width="150"> | <img src="https://avatars.githubusercontent.com/u/62169861?v=4" width="150"> | <img src="https://avatars.githubusercontent.com/u/60121346?v=4" width="150"> | <img src="https://avatars.githubusercontent.com/u/126929413?v=4" width="150"> |
 | [세라](https://github.com/keemsebin) | [익셉](https://github.com/ExceptAnyone) | [에리얼](https://github.com/yeji0214) | [머피](https://github.com/joon6093) | [서프](https://github.com/abc5259) | [투다](https://github.com/praisebak) | [가이온](https://github.com/jumdo12) |
 
-<p align="right"><i>Version 1.0</i></p>
+<p align="right"><i>Version 2.0</i></p>
