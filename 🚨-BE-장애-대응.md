@@ -48,13 +48,16 @@
 - **스케일 아웃**: 인스턴스 분산 처리  
 
 ### 2차 대응
-- **메모리 누수 분석**
+- **메모리 누수 분석**: 힙 덤프를 생성하여 해제되지 않고 쌓이는 객체를 추적
     ```bash
     jmap -dump:live,format=b,file=heap.hprof {PID}   # live 객체만
     jmap -dump:format=b,file=heap.hprof {PID}        # 전체 객체 포함
     ```
-- 스레드 덤프를 통해 메모리를 많이 차지하는 스레드 확인 후 개선  
-
+- **스레드 분석**: jstack으로 CPU를 많이 쓰는 스레드를 추적
+    ```bash
+    ps -L -p {PID} -o pid,tid,pcpu,state,comm      # CPU 점유율이 높은 TID 확인
+    jstack {PID} | grep -i "nid=0x{TID_HEX}" -A 20 # 해당 스레드의 스택 트레이스 확인
+    ```
 ## 평균 응답시간 증가
 
 ### 현상
@@ -156,4 +159,4 @@
 - 슬로우 쿼리 최적화 (실행계획 점검, 인덱스 추가)  
 - 트랜잭션 점유 최소화  
 
-<p align="right"><i>Version 1.1</i></p>
+<p align="right"><i>Version 1.2</i></p>
